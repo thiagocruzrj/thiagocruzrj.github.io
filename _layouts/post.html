@@ -92,4 +92,4 @@ layout: default
 
 {% include related-posts.html %}
 
- {% if site.disqus-identifier and site.disqus-identifier != '' %} {% include disqus-comments.html %} {% endif %}
+ {% if jekyll.environment == "production" and site.disqus-identifier and site.disqus-identifier != '' %} {% include disqus-comments.html %} {% endif %}
