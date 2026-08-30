@@ -114,12 +114,12 @@ The defaults must therefore be restated explicitly:
 
 ```yaml
 exclude:
-  - .sass-cache/
-  - .jekyll-cache/
-  - gemfiles/
+  - .sass-cache
+  - .jekyll-cache
+  - gemfiles
   - Gemfile
   - Gemfile.lock
-  - node_modules/
+  - node_modules
   - vendor/bundle/
   - vendor/cache/
   - vendor/gems/

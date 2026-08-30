@@ -133,12 +133,12 @@ In `_config.yml`, insert between the `include:` block and the `sass:` block:
 # NOTE: this list REPLACES Jekyll's built-in defaults, it does not extend them.
 # The first ten entries ARE the defaults and must stay.
 exclude:
-  - .sass-cache/
-  - .jekyll-cache/
-  - gemfiles/
+  - .sass-cache
+  - .jekyll-cache
+  - gemfiles
   - Gemfile
   - Gemfile.lock
-  - node_modules/
+  - node_modules
   - vendor/bundle/
   - vendor/cache/
   - vendor/gems/
