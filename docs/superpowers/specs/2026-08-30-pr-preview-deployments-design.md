@@ -165,10 +165,19 @@ place, so repeated pushes do not spam the thread.
 
 ## Verification
 
-**Constraint:** the development machine has no Ruby or Bundler installed
-(`ruby -v` and `bundle -v` both fail), so the site cannot be built locally.
-Every check below runs in CI, which makes the preview workflow self-verifying —
-its own pull request is the first test case.
+**Constraint:** the development machine has Ruby 4.0.6 and Bundler at
+`C:\Ruby40-x64\bin` (absent from Git Bash's PATH, so it must be invoked by full
+path or with the directory prepended). Production builds on Ruby 3.2, so a local
+build is **one major version ahead** of production and is not authoritative for
+parity — it is exactly the divergence that `_plugins/ruby_3_4_compatibility.rb`
+and `taint_compat.rb` were written to absorb, and on Ruby 4.0 both shims
+activate. Whether `bundle install` even succeeds is unverified; `nokogiri`
+(via `jekyll-toc`) may lack a precompiled Windows gem for Ruby 4.0.
+
+Local builds are therefore useful for the Liquid- and config-level checks below
+(steps 1 and 2), which are Ruby-version-independent, but CI remains the source
+of truth for anything about how production renders. The preview workflow is
+self-verifying either way: its own pull request is the first end-to-end test.
 
 1. **In CI, on the feature PR:** the preview build is the first proof the
    workflow runs at all. Check the deployed preview for the `noindex` meta tag
