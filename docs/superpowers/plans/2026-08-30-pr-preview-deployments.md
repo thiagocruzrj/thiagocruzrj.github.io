@@ -17,7 +17,7 @@
 - Workflow trigger is `pull_request`. **Never `pull_request_target`** — that would expose the Cloudflare token to fork PRs.
 - Workflow permissions are exactly `contents: read` and `pull-requests: write`.
 - Secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` already exist in the repo. Do not recreate them.
-- **Jekyll's `exclude:` key REPLACES its built-in defaults rather than extending them.** Any `exclude:` block must restate every default or the build starts publishing `Gemfile` and the vendored gem tree.
+- **Jekyll's `exclude:` key UNIONS with its built-in defaults rather than replacing them** (see `add_default_excludes` in `lib/jekyll/configuration.rb`). Restating the defaults in the `exclude:` block is documentation, not a requirement — Jekyll excludes `Gemfile` and the vendored gem tree either way.
 - Do not modify `.github/workflows/jekyll.yml`.
 - Local Bundler is 4.0.16 but `Gemfile.lock` says `BUNDLED WITH 2.7.2`. A local `bundle install` can rewrite the lockfile. **`Gemfile.lock` must never be committed as part of this work.**
 

@@ -79,8 +79,10 @@ include:
   - _pages
 
 # Excluded from the build.
-# NOTE: this list REPLACES Jekyll's built-in defaults, it does not extend them.
-# The first ten entries ARE the defaults and must stay.
+# NOTE: Jekyll UNIONS this list with its built-in DEFAULT_EXCLUDES (see
+# add_default_excludes in lib/jekyll/configuration.rb) — it does not replace
+# them, so only `docs/` changes behaviour here. The first ten entries restate
+# defaults Jekyll already excludes, deliberately kept as documentation.
 exclude:
   - .sass-cache
   - .jekyll-cache

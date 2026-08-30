@@ -37,7 +37,7 @@ is not modified.
 
 ```
 PR event
-  → actions/checkout@v4            (PR head commit)
+  → actions/checkout@v4            (refs/pull/N/merge, an ephemeral merge commit)
   → ruby/setup-ruby@v1             (ruby 3.2, bundler-cache: true)
   → bundle exec jekyll build       (JEKYLL_ENV=preview)
   → cloudflare/wrangler-action@v3  (pages deploy _site --branch=pr-<N>)
@@ -45,8 +45,13 @@ PR event
 ```
 
 Cloudflare Pages is used in **Direct Upload** mode: it hosts the artifact and
-never builds or reads the repository. The build runs in GitHub Actions using the
-same steps as the production workflow.
+never builds or reads the repository. The build runs in GitHub Actions using
+steps identical to the production workflow except for the `--baseurl` flag:
+production passes `--baseurl "${{ steps.pages.outputs.base_path }}"` and the
+preview build does not. `base_path` is empty for this user/organization root
+site (`thiagocruzrj.github.io`), so the two builds are equivalent today. If the
+site ever moves to a project subpath, the preview build will need that flag
+added too.
 
 ### Why Actions builds rather than Cloudflare
 
@@ -101,14 +106,22 @@ compete with the real site in search results.
 top-level directories into `_site`, so this spec directory would be published at
 `https://thiagocruzrj.github.io/docs/superpowers/specs/`.
 
-**Critical detail:** Jekyll's `exclude:` key *replaces* its built-in default
-list, it does not append to it. Verified against production —
-`/Gemfile`, `/vendor/bundle/`, and `/.sass-cache/` all return 404, confirming the
-defaults are currently active and doing their job. Writing a naive
-`exclude: [docs]` would silently drop that protection and begin publishing
-`Gemfile`, `Gemfile.lock`, `node_modules/`, and the vendored gem tree that
-`bundle config set --local path 'vendor/bundle'` creates during the production
-build.
+**Critical detail:** Jekyll's `exclude:` key *unions* with its built-in default
+list (`DEFAULT_EXCLUDES`), it does not replace it — see `add_default_excludes`
+in `lib/jekyll/configuration.rb`, which always concats the defaults onto
+whatever `exclude:` is configured (including the empty array `DEFAULTS` ships
+when the key is absent). The original version of this paragraph asserted the
+opposite and reasoned from production 404s on `/Gemfile`, `/vendor/bundle/`,
+and `/.sass-cache/` as evidence for replace semantics — that reasoning was
+wrong. `_config.yml` had no `exclude:` key at all at the time those checks were
+made, so those 404s are exactly what union semantics predicts (the built-in
+defaults applying on their own) and cannot distinguish union from replace
+either way. They in fact demonstrate union semantics, not replace. Restating
+the defaults below remains correct practice, but for documentation, not
+protection: adding a bare `exclude: [docs]` would still exclude `Gemfile` and
+the vendored gem tree, since Jekyll unions in `DEFAULT_EXCLUDES` regardless. It
+would not, however, exclude `node_modules` (no trailing slash on the list
+below), which is not one of Jekyll's own defaults.
 
 The defaults must therefore be restated explicitly:
 

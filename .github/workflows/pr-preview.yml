@@ -48,6 +48,7 @@ jobs:
         env:
           ALIAS_URL: ${{ steps.deploy.outputs.pages-deployment-alias-url }}
           PR_NUMBER: ${{ github.event.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         with:
           script: |
             const marker = '<!-- pr-preview -->';
@@ -59,10 +60,10 @@ jobs:
               '',
               `**${url}**`,
               '',
-              `Built from \`${context.sha.substring(0, 7)}\`. This URL is stable for the life of the PR and updates on every push.`,
+              `Built from \`${process.env.HEAD_SHA.substring(0, 7)}\`. This URL is stable for the life of the PR and updates on every push.`,
             ].join('\n');
 
-            const { data: comments } = await github.rest.issues.listComments({
+            const comments = await github.paginate(github.rest.issues.listComments, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.issue.number,
