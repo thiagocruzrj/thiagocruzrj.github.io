@@ -4,3 +4,4 @@ vendor/*
 .claude/
 .superpowers/
 .wrangler/
+.bundle/
