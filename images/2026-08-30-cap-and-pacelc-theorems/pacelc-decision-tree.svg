@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" width="820" height="470" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="820" height="470" fill="#ffffff"/>
+
+  <text x="410" y="32" text-anchor="middle" font-size="19" font-weight="700" fill="#1a1a1a">PACELC: the tradeoff that never goes away</text>
+  <text x="410" y="55" text-anchor="middle" font-size="13.5" fill="#666">if (P) then A or C, Else L or C</text>
+
+  <!-- Root -->
+  <rect x="325" y="76" width="170" height="46" rx="8" fill="#f5f5f5" stroke="#444" stroke-width="2"/>
+  <text x="410" y="105" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1a1a1a">Is there a partition?</text>
+
+  <!-- Branch lines -->
+  <line x1="380" y1="122" x2="215" y2="160" stroke="#888" stroke-width="1.6"/>
+  <line x1="440" y1="122" x2="605" y2="160" stroke="#888" stroke-width="1.6"/>
+  <text x="280" y="145" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b">YES — rare</text>
+  <text x="545" y="145" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c6fbb">NO — almost always</text>
+
+  <!-- P branch -->
+  <rect x="60" y="162" width="310" height="52" rx="8" fill="#fdf5f4" stroke="#c0392b" stroke-width="2"/>
+  <text x="215" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="#8e2b20">P → choose A or C</text>
+  <text x="215" y="204" text-anchor="middle" font-size="12.5" fill="#555">This is the part CAP talks about</text>
+
+  <!-- E branch -->
+  <rect x="450" y="162" width="310" height="52" rx="8" fill="#f4f7fb" stroke="#2c6fbb" stroke-width="2"/>
+  <text x="605" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="#1a3d63">E → choose L or C</text>
+  <text x="605" y="204" text-anchor="middle" font-size="12.5" fill="#555">This is the part CAP is silent about</text>
+
+  <!-- Why E matters -->
+  <rect x="450" y="228" width="310" height="66" rx="8" fill="#fbfbfb" stroke="#bbb" stroke-width="1.4"/>
+  <text x="605" y="250" text-anchor="middle" font-size="12.5" fill="#333">Waiting for a quorum to acknowledge costs</text>
+  <text x="605" y="268" text-anchor="middle" font-size="12.5" fill="#333">a round trip. Skipping the wait costs</text>
+  <text x="605" y="286" text-anchor="middle" font-size="12.5" fill="#333">correctness. You pay one or the other.</text>
+
+  <!-- Quadrant table -->
+  <text x="410" y="330" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1a1a">Where real systems land</text>
+
+  <rect x="60" y="344" width="345" height="52" rx="6" fill="#f3faf6" stroke="#2e7d52" stroke-width="1.8"/>
+  <text x="80" y="366" font-size="13.5" font-weight="700" fill="#1d5c3a">PA / EL</text>
+  <text x="80" y="386" font-size="12.5" fill="#333">Cassandra, DynamoDB (default), Riak</text>
+  <text x="385" y="366" text-anchor="end" font-size="11.5" fill="#2e7d52">stay up, stay fast,</text>
+  <text x="385" y="386" text-anchor="end" font-size="11.5" fill="#2e7d52">reconcile later</text>
+
+  <rect x="415" y="344" width="345" height="52" rx="6" fill="#fdf5f4" stroke="#c0392b" stroke-width="1.8"/>
+  <text x="435" y="366" font-size="13.5" font-weight="700" fill="#8e2b20">PC / EC</text>
+  <text x="435" y="386" font-size="12.5" fill="#333">HBase, VoltDB, Spanner*</text>
+  <text x="740" y="366" text-anchor="end" font-size="11.5" fill="#c0392b">correct always,</text>
+  <text x="740" y="386" text-anchor="end" font-size="11.5" fill="#c0392b">pay in latency</text>
+
+  <rect x="60" y="404" width="345" height="46" rx="6" fill="#fbfbfb" stroke="#bbb" stroke-width="1.4"/>
+  <text x="80" y="424" font-size="13.5" font-weight="700" fill="#444">PC / EL</text>
+  <text x="80" y="442" font-size="12.5" fill="#333">PNUTS — strict on partition, fast otherwise</text>
+
+  <rect x="415" y="404" width="345" height="46" rx="6" fill="#fbfbfb" stroke="#bbb" stroke-width="1.4"/>
+  <text x="435" y="424" font-size="13.5" font-weight="700" fill="#444">Tunable</text>
+  <text x="435" y="442" font-size="12.5" fill="#333">MongoDB, DynamoDB — set per operation</text>
+
+  <text x="410" y="464" text-anchor="middle" font-size="11" font-style="italic" fill="#888">*Spanner buys EC with atomic clocks and a latency floor, not by escaping the tradeoff.</text>
+</svg>
