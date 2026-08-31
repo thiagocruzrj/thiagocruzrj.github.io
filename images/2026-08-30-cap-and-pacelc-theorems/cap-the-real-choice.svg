@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" width="820" height="430" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="820" height="430" fill="#ffffff"/>
+
+  <text x="410" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1a1a1a">What CAP actually forces you to decide</text>
+  <text x="410" y="58" text-anchor="middle" font-size="13.5" fill="#666">The network has already partitioned. A write landed on the left. A read arrives on the right.</text>
+
+  <!-- Left node -->
+  <rect x="70" y="92" width="200" height="86" rx="8" fill="#f4f7fb" stroke="#2c6fbb" stroke-width="2"/>
+  <text x="170" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#1a3d63">Node A</text>
+  <text x="170" y="142" text-anchor="middle" font-size="13" fill="#333">accepted write</text>
+  <text x="170" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#2c6fbb">balance = 50</text>
+
+  <!-- Right node -->
+  <rect x="550" y="92" width="200" height="86" rx="8" fill="#f4f7fb" stroke="#2c6fbb" stroke-width="2"/>
+  <text x="650" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#1a3d63">Node B</text>
+  <text x="650" y="142" text-anchor="middle" font-size="13" fill="#333">never heard about it</text>
+  <text x="650" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#999">balance = 100</text>
+
+  <!-- Broken link -->
+  <line x1="280" y1="135" x2="360" y2="135" stroke="#c0392b" stroke-width="3" stroke-dasharray="7 6"/>
+  <line x1="460" y1="135" x2="540" y2="135" stroke="#c0392b" stroke-width="3" stroke-dasharray="7 6"/>
+  <text x="410" y="128" text-anchor="middle" font-size="30" font-weight="700" fill="#c0392b">✕</text>
+  <text x="410" y="160" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b">PARTITION</text>
+  <text x="410" y="177" text-anchor="middle" font-size="11.5" fill="#c0392b">not optional — it happens to you</text>
+
+  <!-- Question -->
+  <text x="410" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1a1a1a">Node B must now answer a read. It has two options, and only two.</text>
+
+  <!-- Arrows -->
+  <line x1="410" y1="234" x2="230" y2="266" stroke="#888" stroke-width="1.6"/>
+  <line x1="410" y1="234" x2="590" y2="266" stroke="#888" stroke-width="1.6"/>
+
+  <!-- Choice AP -->
+  <rect x="60" y="270" width="290" height="126" rx="8" fill="#f3faf6" stroke="#2e7d52" stroke-width="2"/>
+  <text x="205" y="296" text-anchor="middle" font-size="15" font-weight="700" fill="#1d5c3a">Answer anyway → choose A</text>
+  <text x="205" y="322" text-anchor="middle" font-size="13" fill="#333">Returns <tspan font-weight="700">balance = 100</tspan>. Stale.</text>
+  <text x="205" y="344" text-anchor="middle" font-size="13" fill="#333">The client is served, but lied to.</text>
+  <text x="205" y="372" text-anchor="middle" font-size="12.5" fill="#2e7d52">Shopping cart, feed, session store,</text>
+  <text x="205" y="388" text-anchor="middle" font-size="12.5" fill="#2e7d52">anything where a stale read is survivable</text>
+
+  <!-- Choice CP -->
+  <rect x="470" y="270" width="290" height="126" rx="8" fill="#fdf5f4" stroke="#c0392b" stroke-width="2"/>
+  <text x="615" y="296" text-anchor="middle" font-size="15" font-weight="700" fill="#8e2b20">Refuse to answer → choose C</text>
+  <text x="615" y="322" text-anchor="middle" font-size="13" fill="#333">Returns an <tspan font-weight="700">error or a timeout</tspan>.</text>
+  <text x="615" y="344" text-anchor="middle" font-size="13" fill="#333">Correct, but useless right now.</text>
+  <text x="615" y="372" text-anchor="middle" font-size="12.5" fill="#c0392b">Ledgers, inventory, payments,</text>
+  <text x="615" y="388" text-anchor="middle" font-size="12.5" fill="#c0392b">anything where a wrong answer costs money</text>
+
+  <text x="410" y="418" text-anchor="middle" font-size="12.5" font-style="italic" fill="#777">There is no third option. "Pick two of three" was never the real question.</text>
+</svg>

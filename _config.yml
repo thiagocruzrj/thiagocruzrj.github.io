@@ -78,6 +78,24 @@ defaults:
 include:
   - _pages
 
+# Excluded from the build.
+# NOTE: Jekyll UNIONS this list with its built-in DEFAULT_EXCLUDES (see
+# add_default_excludes in lib/jekyll/configuration.rb) — it does not replace
+# them, so only `docs/` changes behaviour here. The first ten entries restate
+# defaults Jekyll already excludes, deliberately kept as documentation.
+exclude:
+  - .sass-cache
+  - .jekyll-cache
+  - gemfiles
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - docs/
+
 sass:
   sass_dir: _sass
   style: compressed
